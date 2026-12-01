@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello Kitty & Friends Boutique | Loja Oficial Kawaii</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Canvas Confetti para celebração no checkout -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            kawaii: {
+              pink: '#FFB7C5',
+              pinkLight: '#FFF0F5',
+              pinkDark: '#FF69B4',
+              cherry: '#FF2A5F',
+              lilac: '#D8B4E2',
+              lilacDark: '#8A4FFF',
+              sky: '#BAE1FF',
+              skyDark: '#4EA8DE',
+              cream: '#FFFDF7',
+              yellow: '#FFE66D',
+              brown: '#6B4423'
+            }
+          },
+          boxShadow: {
+            'kawaii': '0 10px 25px -5px rgba(255, 105, 180, 0.2), 0 8px 10px -6px rgba(255, 105, 180, 0.1)',
+            'kawaii-hover': '0 20px 30px -10px rgba(255, 42, 95, 0.3)',
+          },
+          animation: {
+            'float': 'float 4s ease-in-out infinite',
+            'wiggle': 'wiggle 1s ease-in-out infinite',
+            'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(-3deg)' },
+              '50%': { transform: 'rotate(3deg)' },
+            },
+            pop: {
+              '0%': { transform: 'scale(0.8)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Padrão de bolinhas kawaii sutil no fundo */
+    body {
+      background-color: #FFF7FA;
+      background-image: radial-gradient(#FFD1DC 1.5px, transparent 1.5px), radial-gradient(#FFE4EC 1.5px, #FFF7FA 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Custom Scrollbar fofa */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF0F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFB7C5;
+      border-radius: 9999px;
+      border: 2px solid #FFF0F5;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF69B4;
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-700 antialiased selection:bg-kawaii-pink selection:text-white overflow-x-hidden">
+
+  <!-- Barra de Aviso Superior -->
+  <div class="bg-gradient-to-r from-kawaii-cherry via-pink-500 to-purple-500 text-white text-xs sm:text-sm py-2 px-4 text-center font-bold tracking-wide shadow-sm">
+    🎀 Frete Grátis acima de R$ 199! Use o cupom <span class="bg-white text-kawaii-cherry px-2 py-0.5 rounded-full mx-1 font-display shadow-sm">KITTY10</span> para 10% OFF ✨
+  </div>
+
+  <!-- CABEÇALHO (NAVBAR) -->
+  <header class="sticky top-0 z-40 glass-nav border-b-2 border-pink-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        
+        <!-- Logo da Loja -->
+        <a href="#" onclick="resetFilters()" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-pink-100 border-2 border-kawaii-pinkDark flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <!-- Mini SVG Laço Hello Kitty -->
+            <svg viewBox="0 0 100 70" class="w-8 h-8">
+              <path d="M45 35 C25 10, 5 15, 10 38 C15 60, 35 55, 45 38 Z" fill="#FF2A5F" stroke="#5A1A2C" stroke-width="4"/>
+              <path d="M55 35 C75 10, 95 15, 90 38 C85 60, 65 55, 55 38 Z" fill="#FF2A5F" stroke="#5A1A2C" stroke-width="4"/>
+              <circle cx="28" cy="35" r="5" fill="#FF85A2"/>
+              <circle cx="72" cy="35" r="5" fill="#FF85A2"/>
+              <ellipse cx="50" cy="36" rx="11" ry="13" fill="#FF2A5F" stroke="#5A1A2C" stroke-width="4"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-xl sm:text-2xl bg-gradient-to-r from-kawaii-cherry to-pink-500 bg-clip-text text-transparent block leading-none">
+              Hello Kitty
+            </span>
+            <span class="font-display text-xs font-semibold text-purple-500 tracking-wider uppercase">
+              & Friends Boutique
+            </span>
+          </div>
+        </a>
+
+        <!-- Barra de Busca em Tempo Real (Desktop & Tablet) -->
+        <div class="order-3 md:order-2 w-full md:w-80 lg:w-96 relative">
+          <input 
+            type="text" 
+            id="searchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="Buscar moletom, tiara, mochila, Kuromi..." 
+            class="w-full pl-10 pr-9 py-2.5 rounded-full bg-pink-50/80 border-2 border-pink-200 focus:border-kawaii-pinkDark focus:bg-white focus:outline-none text-sm font-semibold text-slate-700 placeholder-pink-300 transition-all"
+          />
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-pink-400"></i>
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-pink-400 hover:text-kawaii-cherry">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Botões de Ação (Favoritos & Carrinho) -->
+        <div class="order-2 md:order-3 flex items-center gap-2 sm:gap-3">
+          <!-- Botão Favoritos -->
+          <button 
+            onclick="toggleFavoritesModal()" 
+            class="relative p-2.5 sm:px-4 sm:py-2 rounded-full bg-pink-50 hover:bg-pink-100 border-2 border-pink-200 text-kawaii-cherry font-bold text-sm flex items-center gap-2 transition-all active:scale-95"
+            aria-label="Meus Favoritos"
+          >
+            <i class="fa-solid fa-heart text-lg"></i>
+            <span class="hidden sm:inline">Favoritos</span>
+            <span id="favBadge" class="bg-kawaii-cherry text-white text-xs font-display font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+          </button>
+
+          <!-- Botão Carrinho -->
+          <button 
+            onclick="toggleCartDrawer(true)" 
+            class="relative p-2.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-kawaii-cherry to-pink-500 hover:from-pink-600 hover:to-pink-500 text-white font-bold text-sm flex items-center gap-2 shadow-md hover:shadow-lg transition-all active:scale-95"
+            aria-label="Carrinho de Compras"
+          >
+            <i class="fa-solid fa-bag-shopping text-lg"></i>
+            <span class="hidden sm:inline">Sacola</span>
+            <span id="cartBadge" class="bg-white text-kawaii-cherry text-xs font-display font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu de Categorias -->
+      <nav class="flex items-center gap-2 overflow-x-auto pb-3 pt-1 no-scrollbar">
+        <button onclick="setCategory('all')" data-cat="all" class="cat-btn active-cat whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-bold transition-all bg-kawaii-cherry text-white shadow-sm">
+          ✨ Todos os Itens
+        </button>
+        <button onclick="setCategory('roupas')" data-cat="roupas" class="cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-bold transition-all bg-white text-slate-600 border border-pink-200 hover:bg-pink-50">
+          👗 Roupas & Pijamas
+        </button>
+        <button onclick="setCategory('acessorios')" data-cat="acessorios" class="cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-bold transition-all bg-white text-slate-600 border border-pink-200 hover:bg-pink-50">
+          🎀 Acessórios & Tiaras
+        </button>
+        <button onclick="setCategory('bolsas')" data-cat="bolsas" class="cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-bold transition-all bg-white text-slate-600 border border-pink-200 hover:bg-pink-50">
+          🎒 Bolsas & Mochilas
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BANNER HERO -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-200 via-pink-100 to-purple-100 border-4 border-white shadow-kawaii p-6 sm:p-10 lg:p-12">
+      <!-- Elementos decorativos de fundo -->
+      <div class="absolute -top-10 -right-10 w-48 h-48 bg-white/40 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-12 left-10 w-56 h-56 bg-pink-300/30 rounded-full blur-2xl pointer-events-none"></div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+        <!-- Texto Hero -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-4">
+          <div class="inline-flex items-center gap-2 bg-white/90 px-4 py-1.5 rounded-full text-kawaii-cherry font-bold text-xs sm:text-sm shadow-sm border border-pink-200">
+            <span>🌸 Nova Coleção Sanrio 2026</span>
+            <span class="text-pink-300">•</span>
+            <span>Edição Limitada</span>
+          </div>
+          
+          <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-slate-800 leading-tight">
+            Vista a Magia do Mundo <span class="text-kawaii-cherry">Kawaii!</span>
+          </h1>
+          
+          <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-semibold">
+            Roupas super confortáveis, tiaras fofas, mochilas de pelúcia e acessórios exclusivos da Hello Kitty, Kuromi, My Melody, Cinnamoroll e Pompompurin.
+          </p>
+
+          <!-- Botões CTA e Selos -->
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#catalogo" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-kawaii-cherry to-pink-500 hover:from-pink-600 hover:to-pink-500 text-white font-display font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+              <span>Ver Coleção</span>
+              <i class="fa-solid fa-sparkles"></i>
+            </a>
+            <div class="flex items-center gap-3 bg-white/80 px-4 py-2.5 rounded-2xl border border-pink-200 text-xs sm:text-sm font-bold text-slate-700">
+              <div class="w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-base">
+                <i class="fa-solid fa-truck-fast"></i>
+              </div>
+              <div class="text-left">
+                <p class="text-slate-800 leading-tight">Frete Grátis Brasil</p>
+                <p class="text-pink-500 text-xs">Compras acima de R$ 199</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ilustração SVG Customizada da Hello Kitty no Banner -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center animate-float">
+            <!-- Círculo de destaque atrás -->
+            <div class="absolute inset-4 rounded-full bg-white/80 border-4 border-dashed border-pink-300 shadow-inner"></div>
+            
+            <!-- SVG Hello Kitty Completa e Detalhada -->
+            <svg viewBox="0 0 300 280" class="w-full h-full relative z-10 drop-shadow-md">
+              <!-- Orelhas -->
+              <path d="M75 110 C60 55, 85 45, 115 80 Z" fill="#FFFFFF" stroke="#3D2C35" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M225 110 C240 55, 215 45, 185 80 Z" fill="#FFFFFF" stroke="#3D2C35" stroke-width="6" stroke-linejoin="round"/>
+              <!-- Cabeça -->
+              <ellipse cx="150" cy="145" rx="95" ry="75" fill="#FFFFFF" stroke="#3D2C35" stroke-width="6"/>
+              
+              <!-- Laço Vermelho Icônico (Orelha direita dela / esquerda visual) -->
+              <g transform="translate(185, 55) rotate(22)">
+                <path d="M35 28 C12 2, -8 12, 0 35 C8 58, 28 48, 35 32 Z" fill="#FF2A5F" stroke="#3D2C35" stroke-width="5"/>
+                <path d="M48 28 C71 2, 91 12, 83 35 C75 58, 55 48, 48 32 Z" fill="#FF2A5F" stroke="#3D2C35" stroke-width="5"/>
+                <circle cx="18" cy="30" r="5" fill="#FF85A2"/>
+                <circle cx="65" cy="30" r="5" fill="#FF85A2"/>
+                <ellipse cx="41" cy="30" rx="11" ry="13" fill="#FF2A5F" stroke="#3D2C35" stroke-width="5"/>
+              </g>
+
+              <!-- Olhos -->
+              <ellipse cx="105" cy="152" rx="7" ry="10" fill="#3D2C35"/>
+              <ellipse cx="195" cy="152" rx="7" ry="10" fill="#3D2C35"/>
+              <!-- Brilho nos olhos -->
+              <circle cx="103" cy="149" r="2.2" fill="#FFFFFF"/>
+              <circle cx="193" cy="149" r="2.2" fill="#FFFFFF"/>
+
+              <!-- Bochechas Rosadas -->
+              <ellipse cx="88" cy="170" rx="12" ry="7" fill="#FFB7C5" opacity="0.7"/>
+              <ellipse cx="212" cy="170" rx="12" ry="7" fill="#FFB7C5" opacity="0.7"/>
+
+              <!-- Nariz Amarelo -->
+              <ellipse cx="150" cy="166" rx="9" ry="6.5" fill="#FFD13B" stroke="#3D2C35" stroke-width="4"/>
+
+              <!-- Bigodes Esquerdos -->
+              <path d="M42 138 Q62 140 74 144" fill="none" stroke="#3D2C35" stroke-width="5" stroke-linecap="round"/>
+              <path d="M36 158 Q58 158 72 158" fill="none" stroke="#3D2C35" stroke-width="5" stroke-linecap="round"/>
+              <path d="M44 178 Q62 174 75 170" fill="none" stroke="#3D2C35" stroke-width="5" stroke-linecap="round"/>
+
+              <!-- Bigodes Direitos -->
+              <path d="M258 138 Q238 140 226 144" fill="none" stroke="#3D2C35" stroke-width="5" stroke-linecap="round"/>
+              <path d="M264 158 Q242 158 228 158" fill="none" stroke="#3D2C35" stroke-width="5" stroke-linecap="round"/>
+              <path d="M256 178 Q238 174 225 170" fill="none" stroke="#3D2C35" stroke-width="5" stroke-linecap="round"/>
+
+              <!-- Roupinha / Macacão fofo -->
+              <path d="M95 215 C90 250, 210 250, 205 215 Z" fill="#FF2A5F" stroke="#3D2C35" stroke-width="5"/>
+              <circle cx="122" cy="230" r="6" fill="#FFD13B" stroke="#3D2C35" stroke-width="3"/>
+              <circle cx="178" cy="230" r="6" fill="#FFD13B" stroke="#3D2C35" stroke-width="3"/>
+              
+              <!-- Corações flutuantes -->
+              <path d="M40 75 C40 68, 30 68, 30 75 C30 82, 40 88, 40 88 C40 88, 50 82, 50 75 C50 68, 40 68, 40 75 Z" fill="#FF2A5F"/>
+              <path d="M260 95 C260 90, 253 90, 253 95 C253 100, 260 105, 260 105 C260 105, 267 100, 267 95 C267 90, 260 90, 260 95 Z" fill="#FF69B4"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTRO POR PERSONAGEM SANRIO -->
+  <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="text-center mb-6">
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">
+        Escolha seu Personagem Favorito 💖
+      </h2>
+      <p class="text-sm text-slate-500 font-semibold mt-1">Clique para filtrar roupas e acessórios exclusivos</p>
+    </div>
+
+    <!-- Cards de Filtro por Personagem -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4" id="characterFilters">
+      <!-- Todos -->
+      <button onclick="setCharacter('all')" data-char="all" class="char-btn group p-3 rounded-3xl bg-white border-3 border-kawaii-cherry shadow-md flex flex-col items-center gap-2 transition-all hover:-translate-y-1">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-pink-200 via-purple-200 to-sky-200 flex items-center justify-center text-2xl shadow-inner group-hover:scale-110 transition-transform">
+          🌈
+        </div>
+        <span class="font-display font-bold text-sm text-kawaii-cherry">Todos</span>
+      </button>
+
+      <!-- Hello Kitty -->
+      <button onclick="setCharacter('hellokitty')" data-char="hellokitty" class="char-btn group p-3 rounded-3xl bg-white border-2 border-pink-100 hover:border-kawaii-cherry shadow-sm flex flex-col items-center gap-2 transition-all hover:-translate-y-1">
+        <div class="w-14 h-14 rounded-2xl bg-pink-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform" id="avatar-hellokitty"></div>
+        <span class="font-display font-bold text-sm text-slate-700">Hello Kitty</span>
+      </button>
+
+      <!-- My Melody -->
+      <button onclick="setCharacter('mymelody')" data-char="mymelody" class="char-btn group p-3 rounded-3xl bg-white border-2 border-pink-100 hover:border-pink-400 shadow-sm flex flex-col items-center gap-2 transition-all hover:-translate-y-1">
+        <div class="w-14 h-14 rounded-2xl bg-rose-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform" id="avatar-mymelody"></div>
+        <span class="font-display font-bold text-sm text-slate-700">My Melody</span>
+      </button>
+
+      <!-- Kuromi -->
+      <button onclick="setCharacter('kuromi')" data-char="kuromi" class="char-btn group p-3 rounded-3xl bg-white border-2 border-purple-100 hover:border-purple-500 shadow-sm flex flex-col items-center gap-2 transition-all hover:-translate-y-1">
+        <div class="w-14 h-14 rounded-2xl bg-purple-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform" id="avatar-kuromi"></div>
+        <span class="font-display font-bold text-sm text-slate-700">Kuromi</span>
+      </button>
+
+      <!-- Cinnamoroll -->
+      <button onclick="setCharacter('cinnamoroll')" data-char="cinnamoroll" class="char-btn group p-3 rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-400 shadow-sm flex flex-col items-center gap-2 transition-all hover:-translate-y-1">
+        <div class="w-14 h-14 rounded-2xl bg-sky-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform" id="avatar-cinnamoroll"></div>
+        <span class="font-display font-bold text-sm text-slate-700">Cinnamoroll</span>
+      </button>
+
+      <!-- Pompompurin -->
+      <button onclick="setCharacter('pompompurin')" data-char="pompompurin" class="char-btn group p-3 rounded-3xl bg-white border-2 border-amber-100 hover:border-amber-400 shadow-sm flex flex-col items-center gap-2 transition-all hover:-translate-y-1">
+        <div class="w-14 h-14 rounded-2xl bg-amber-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform" id="avatar-pompompurin"></div>
+        <span class="font-display font-bold text-sm text-slate-700">Pompompurin</span>
+      </button>
+    </div>
+
+    <!-- Barra de Status dos Filtros e Ordenação -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mt-8 mb-6 bg-white/80 px-5 py-3 rounded-2xl border border-pink-100">
+      <p class="text-sm font-bold text-slate-600">
+        Mostrando <span id="productCount" class="text-kawaii-cherry font-display text-base">12</span> fofuras encontradas
+      </p>
+      
+      <div class="flex items-center gap-2">
+        <label for="sortSelect" class="text-xs font-bold text-slate-500 uppercase">Ordenar:</label>
+        <select id="sortSelect" onchange="handleSort(this.value)" class="bg-pink-50 border border-pink-200 rounded-xl px-3 py-1.5 text-sm font-bold text-slate-700 focus:outline-none focus:border-kawaii-pinkDark">
+          <option value="featured">✨ Destaques</option>
+          <option value="price-asc">💰 Menor Preço</option>
+          <option value="price-desc">💎 Maior Preço</option>
+          <option value="rating">⭐ Melhor Avaliação</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- GRID DE PRODUTOS -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Renderizado dinamicamente via JS -->
+    </div>
+
+    <!-- Estado Vazio (Quando busca/filtro não encontra nada) -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border-2 border-dashed border-pink-200 my-6">
+      <div class="text-5xl mb-3">🎀🥺</div>
+      <h3 class="font-display font-bold text-xl text-slate-700">Ops! Nenhuma fofura encontrada</h3>
+      <p class="text-slate-500 text-sm mt-1 mb-5">Tente buscar por outro termo ou limpar os filtros selecionados.</p>
+      <button onclick="resetFilters()" class="px-6 py-2.5 rounded-full bg-kawaii-cherry text-white font-bold text-sm hover:bg-pink-600 transition-colors">
+        Mostrar Todos os Produtos
+      </button>
+    </div>
+  </section>
+
+  <!-- RODAPÉ KAWAII -->
+  <footer class="bg-white border-t-4 border-pink-200 mt-16 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-pink-100">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-2xl">🎀</span>
+            <span class="font-display font-bold text-xl text-kawaii-cherry">Hello Kitty & Friends</span>
+          </div>
+          <p class="text-sm text-slate-500 font-semibold leading-relaxed">
+            Sua boutique online favorita de moda kawaii, roupas exclusivas e acessórios oficiais inspirados no universo Sanrio. Feito com muito amor e açúcar!
+          </p>
+        </div>
+        
+        <div>
+          <h4 class="font-display font-bold text-slate-800 mb-3">Personagens</h4>
+          <ul class="space-y-2 text-sm font-semibold text-slate-500">
+            <li><button onclick="setCharacter('hellokitty'); window.scrollTo(0,400)" class="hover:text-kawaii-cherry">🍎 Hello Kitty</button></li>
+            <li><button onclick="setCharacter('kuromi'); window.scrollTo(0,400)" class="hover:text-purple-600">💀 Kuromi</button></li>
+            <li><button onclick="setCharacter('mymelody'); window.scrollTo(0,400)" class="hover:text-pink-500">🌸 My Melody</button></li>
+            <li><button onclick="setCharacter('cinnamoroll'); window.scrollTo(0,400)" class="hover:text-sky-500">☁️ Cinnamoroll</button></li>
+            <li><button onclick="setCharacter('pompompurin'); window.scrollTo(0,400)" class="hover:text-amber-500">🍮 Pompompurin</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-slate-800 mb-3">Vantagens da Boutique</h4>
+          <ul class="space-y-2 text-sm font-semibold text-slate-500">
+            <li><i class="fa-solid fa-check text-pink-500 mr-2"></i>Envio rápido com embalagem presenteável</li>
+            <li><i class="fa-solid fa-check text-pink-500 mr-2"></i>Cupom <strong class="text-kawaii-cherry">KITTY10</strong> ativo na sacola</li>
+            <li><i class="fa-solid fa-check text-pink-500 mr-2"></i>Troca grátis em até 30 dias</li>
+            <li><i class="fa-solid fa-check text-pink-500 mr-2"></i>Pagamento seguro via Pix ou Cartão</li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-center text-xs font-bold text-pink-400 pt-6">
+        © 2026 Hello Kitty & Friends Boutique • Experiência E-commerce Kawaii
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       MODAL DE DETALHES DO PRODUTO
+  =========================================== -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-4 border-pink-200 animate-pop relative max-h-[90vh] flex flex-col">
+      <!-- Botão Fechar -->
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-pink-100 hover:bg-kawaii-cherry text-kawaii-cherry hover:text-white flex items-center justify-center font-bold transition-colors">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div id="productModalBody" class="overflow-y-auto p-6 sm:p-8">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL DE FAVORITOS
+  =========================================== -->
+  <div id="favoritesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-4 border-pink-200 animate-pop relative max-h-[85vh] flex flex-col">
+      <div class="p-5 bg-pink-50 border-b border-pink-100 flex items-center justify-between">
+        <h3 class="font-display font-bold text-xl text-kawaii-cherry flex items-center gap-2">
+          <i class="fa-solid fa-heart"></i> Meus Favoritos
+        </h3>
+        <button onclick="toggleFavoritesModal()" class="w-8 h-8 rounded-full bg-white text-slate-500 hover:text-kawaii-cherry flex items-center justify-center font-bold">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="favoritesList" class="p-5 overflow-y-auto space-y-3 flex-1">
+        <!-- Lista de favoritos via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       CARRINHO DE COMPRAS LATERAL (DRAWER)
+  =========================================== -->
+  <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-xs transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl border-l-4 border-pink-200 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Cabeçalho do Carrinho -->
+    <div class="p-5 bg-gradient-to-r from-pink-100 to-purple-100 border-b-2 border-pink-200 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl">🛍️</span>
+        <div>
+          <h3 class="font-display font-bold text-xl text-slate-800">Sua Sacola Kawaii</h3>
+          <p id="freeShippingMsg" class="text-xs font-bold text-kawaii-cherry">Faltam R$ 199,00 para Frete Grátis!</p>
+        </div>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-full bg-white hover:bg-kawaii-cherry text-slate-600 hover:text-white flex items-center justify-center transition-colors shadow-sm">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Barra de Progresso Frete Grátis -->
+    <div class="w-full bg-pink-100 h-2">
+      <div id="freeShippingBar" class="bg-gradient-to-r from-kawaii-cherry to-pink-500 h-2 transition-all duration-300" style="width: 0%"></div>
+    </div>
+
+    <!-- Lista de Itens do Carrinho -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Renderizado via JS -->
+    </div>
+
+    <!-- Rodapé do Carrinho (Cupom + Totais + Checkout) -->
+    <div id="cartFooter" class="p-5 bg-pink-50/70 border-t-2 border-pink-100 space-y-3">
+      <!-- Campo de Cupom -->
+      <div>
+        <div class="flex gap-2">
+          <input 
+            type="text" 
+            id="couponInput" 
+            placeholder="Cupom (ex: KITTY10)" 
+            class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-pink-200 text-sm font-bold uppercase focus:outline-none focus:border-kawaii-cherry"
+          />
+          <button onclick="applyCoupon()" class="px-4 py-2 rounded-xl bg-purple-500 hover:bg-purple-600 text-white font-bold text-sm transition-colors">
+            Aplicar
+          </button>
+        </div>
+        <p id="couponFeedback" class="text-xs font-bold mt-1 hidden"></p>
+      </div>
+
+      <!-- Resumo de Valores -->
+      <div class="space-y-1.5 text-sm font-bold pt-1">
+        <div class="flex justify-between text-slate-600">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">R$ 0,00</span>
+        </div>
+        <div id="discountRow" class="hidden justify-between text-purple-600">
+          <span>Desconto (KITTY10)</span>
+          <span id="cartDiscount">- R$ 0,00</span>
+        </div>
+        <div class="flex justify-between text-slate-600">
+          <span>Frete</span>
+          <span id="cartShipping" class="text-green-600">Grátis</span>
+        </div>
+        <div class="flex justify-between text-lg font-display text-slate-800 pt-2 border-t border-pink-200">
+          <span>Total</span>
+          <span id="cartTotal" class="text-kawaii-cherry">R$ 0,00</span>
+        </div>
+      </div>
+
+      <!-- Botão Finalizar Compra -->
+      <button onclick="openCheckoutModal()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-kawaii-cherry to-pink-500 hover:from-pink-600 hover:to-pink-500 text-white font-display font-bold text-base shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
+        <span>Finalizar Compra</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==========================================
+       MODAL DE CHECKOUT & CONFIRMAÇÃO
+  =========================================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-4 border-pink-200 animate-pop relative max-h-[92vh] flex flex-col">
+      <!-- Formulário de Checkout -->
+      <div id="checkoutFormStep" class="flex flex-col h-full overflow-y-auto">
+        <div class="p-5 bg-pink-50 border-b border-pink-100 flex items-center justify-between">
+          <h3 class="font-display font-bold text-xl text-slate-800 flex items-center gap-2">
+            <span>🎀</span> Finalizar Pedido
+          </h3>
+          <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-white text-slate-500 hover:text-kawaii-cherry flex items-center justify-center font-bold">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form onsubmit="processOrder(event)" class="p-6 space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nome Completo</label>
+            <input type="text" id="custName" required placeholder="Ex: Maria Clara Silva" class="w-full px-4 py-2.5 rounded-xl bg-pink-50/50 border border-pink-200 focus:border-kawaii-cherry focus:bg-white focus:outline-none text-sm font-semibold">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">CEP</label>
+              <input type="text" required placeholder="00000-000" class="w-full px-4 py-2.5 rounded-xl bg-pink-50/50 border border-pink-200 focus:border-kawaii-cherry focus:bg-white focus:outline-none text-sm font-semibold">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Cidade / UF</label>
+              <input type="text" required placeholder="São Paulo - SP" class="w-full px-4 py-2.5 rounded-xl bg-pink-50/50 border border-pink-200 focus:border-kawaii-cherry focus:bg-white focus:outline-none text-sm font-semibold">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Endereço de Entrega</label>
+            <input type="text" required placeholder="Rua das Flores, 123 - Apto 45" class="w-full px-4 py-2.5 rounded-xl bg-pink-50/50 border border-pink-200 focus:border-kawaii-cherry focus:bg-white focus:outline-none text-sm font-semibold">
+          </div>
+
+          <!-- Forma de Pagamento -->
+          <div>
+            <label class="block text-xs font-bold text-slate-600 uppercase mb-2">Forma de Pagamento</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="Pix Instantâneo" checked class="peer sr-only">
+                <div class="p-3 rounded-2xl border-2 border-pink-200 peer-checked:border-kawaii-cherry peer-checked:bg-pink-50 text-center transition-all">
+                  <i class="fa-brands fa-pix text-teal-500 text-xl mb-1 block"></i>
+                  <span class="text-sm font-bold text-slate-700">Pix (Aprovação na hora)</span>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="Cartão de Crédito" class="peer sr-only">
+                <div class="p-3 rounded-2xl border-2 border-pink-200 peer-checked:border-kawaii-cherry peer-checked:bg-pink-50 text-center transition-all">
+                  <i class="fa-solid fa-credit-card text-purple-500 text-xl mb-1 block"></i>
+                  <span class="text-sm font-bold text-slate-700">Cartão até 6x s/ juros</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Total a Pagar -->
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-200 flex items-center justify-between">
+            <span class="font-bold text-slate-700">Total do Pedido:</span>
+            <span id="checkoutTotalDisplay" class="font-display font-bold text-2xl text-kawaii-cherry">R$ 0,00</span>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-kawaii-cherry to-pink-500 hover:from-pink-600 hover:to-pink-500 text-white font-display font-bold text-lg shadow-lg transition-all">
+            Confirmar Pedido Kawaii ✨
+          </button>
+        </form>
+      </div>
+
+      <!-- Tela de Sucesso Pós-Compra -->
+      <div id="checkoutSuccessStep" class="hidden p-8 text-center space-y-4">
+        <div class="w-20 h-20 mx-auto rounded-full bg-pink-100 flex items-center justify-center text-4xl animate-bounce">
+          🎉
+        </div>
+        <h3 class="font-display font-bold text-2xl sm:text-3xl text-kawaii-cherry">
+          Pedido Confirmado!
+        </h3>
+        <p id="orderSuccessText" class="text-slate-600 font-semibold text-sm sm:text-base">
+          Obrigada pela sua compra! Estamos preparando sua caixinha com muito carinho e cheirinho de morango.
+        </p>
+        <div id="orderSummaryBox" class="bg-pink-50/80 rounded-2xl p-4 text-left text-xs sm:text-sm space-y-1.5 border border-pink-200 font-semibold text-slate-700">
+          <!-- Resumo gerado via JS -->
+        </div>
+        <button onclick="finishAndResetCheckout()" class="w-full py-3 rounded-full bg-kawaii-cherry text-white font-display font-bold hover:bg-pink-600 transition-colors">
+          Continuar Explorando a Loja 🎀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTAINER DE NOTIFICAÇÕES TOAST -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==========================================
+       JAVASCRIPT DA APLICAÇÃO
+  =========================================== -->
+  <script>
+    // ==========================================
+    // 1. ILUSTRAÇÕES SVG DOS PERSONAGENS & PRODUTOS
+    // ==========================================
+    const characterSVGs = {
+      hellokitty: `
+        <svg viewBox="0 0 100 90" class="w-full h-full">
+          <path d="M22 36 C16 15, 28 12, 38 25 Z" fill="#FFF" stroke="#3D2C35" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M78 36 C84 15, 72 12, 62 25 Z" fill="#FFF" stroke="#3D2C35" stroke-width="3.5" stroke-linejoin="round"/>
+          <ellipse cx="50" cy="50" rx="34" ry="27" fill="#FFF" stroke="#3D2C35" stroke-width="3.5"/>
+          <g transform="translate(62, 16) rotate(22)">
+            <ellipse cx="7" cy="10" rx="8" ry="10" fill="#FF2A5F" stroke="#3D2C35" stroke-width="2.5"/>
+            <ellipse cx="23" cy="10" rx="8" ry="10" fill="#FF2A5F" stroke="#3D2C35" stroke-width="2.5"/>
+            <circle cx="15" cy="10" r="5" fill="#FF2A5F" stroke="#3D2C35" stroke-width="2.5"/>
+          </g>
+          <ellipse cx="34" cy="52" rx="2.8" ry="4" fill="#3D2C35"/>
+          <ellipse cx="66" cy="52" rx="2.8" ry="4" fill="#3D2C35"/>
+          <ellipse cx="50" cy="58" rx="4" ry="2.8" fill="#FFD13B" stroke="#3D2C35" stroke-width="2"/>
+          <path d="M12 48 L22 50 M10 55 L21 55 M13 62 L22 60" stroke="#3D2C35" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M88 48 L78 50 M90 55 L79 55 M87 62 L78 60" stroke="#3D2C35" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`,
+      mymelody: `
+        <svg viewBox="0 0 100 95" class="w-full h-full">
+          <path d="M30 42 C24 8, 42 8, 44 40 Z" fill="#FF85A2" stroke="#3D2C35" stroke-width="3.5"/>
+          <path d="M70 42 C76 8, 58 8, 56 40 Z" fill="#FF85A2" stroke="#3D2C35" stroke-width="3.5"/>
+          <ellipse cx="50" cy="58" rx="32" ry="26" fill="#FF85A2" stroke="#3D2C35" stroke-width="3.5"/>
+          <ellipse cx="50" cy="61" rx="23" ry="18" fill="#FFF" stroke="#3D2C35" stroke-width="2.5"/>
+          <circle cx="67" cy="42" r="7" fill="#FFF" stroke="#3D2C35" stroke-width="2.5"/>
+          <circle cx="67" cy="42" r="2.5" fill="#FFD13B"/>
+          <ellipse cx="39" cy="60" rx="2.5" ry="3.8" fill="#3D2C35"/>
+          <ellipse cx="61" cy="60" rx="2.5" ry="3.8" fill="#3D2C35"/>
+          <ellipse cx="50" cy="65" rx="3" ry="2" fill="#FFD13B"/>
+        </svg>`,
+      kuromi: `
+        <svg viewBox="0 0 100 95" class="w-full h-full">
+          <path d="M26 42 L16 12 L42 34 Z" fill="#3D2C35" stroke="#24191F" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M74 42 L84 12 L58 34 Z" fill="#3D2C35" stroke="#24191F" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="16" cy="12" r="4.5" fill="#D8B4E2" stroke="#3D2C35" stroke-width="2"/>
+          <circle cx="84" cy="12" r="4.5" fill="#D8B4E2" stroke="#3D2C35" stroke-width="2"/>
+          <ellipse cx="50" cy="58" rx="32" ry="25" fill="#3D2C35"/>
+          <ellipse cx="50" cy="62" rx="24" ry="17" fill="#FFF"/>
+          <circle cx="50" cy="42" r="6" fill="#FFB7C5"/>
+          <ellipse cx="38" cy="60" rx="3" ry="4" fill="#3D2C35"/>
+          <ellipse cx="62" cy="60" rx="3" ry="4" fill="#3D2C35"/>
+          <ellipse cx="50" cy="65" rx="3" ry="2" fill="#FF85A2"/>
+        </svg>`,
+      cinnamoroll: `
+        <svg viewBox="0 0 110 90" class="w-full h-full">
+          <path d="M25 46 C4 48, 2 70, 22 66 C30 64, 32 54, 30 48 Z" fill="#FFF" stroke="#4EA8DE" stroke-width="3.5"/>
+          <path d="M85 46 C106 48, 108 70, 88 66 C80 64, 78 54, 80 48 Z" fill="#FFF" stroke="#4EA8DE" stroke-width="3.5"/>
+          <ellipse cx="55" cy="50" rx="30" ry="23" fill="#FFF" stroke="#4EA8DE" stroke-width="3.5"/>
+          <ellipse cx="41" cy="51" rx="3" ry="4.5" fill="#4EA8DE"/>
+          <ellipse cx="69" cy="51" rx="3" ry="4.5" fill="#4EA8DE"/>
+          <ellipse cx="34" cy="57" rx="5" ry="3" fill="#FFB7C5" opacity="0.8"/>
+          <ellipse cx="76" cy="57" rx="5" ry="3" fill="#FFB7C5" opacity="0.8"/>
+          <path d="M49 55 Q55 60 61 55" fill="none" stroke="#4EA8DE" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`,
+      pompompurin: `
+        <svg viewBox="0 0 100 90" class="w-full h-full">
+          <path d="M24 44 C10 52, 12 68, 26 62 Z" fill="#FFE66D" stroke="#6B4423" stroke-width="3.5"/>
+          <path d="M76 44 C90 52, 88 68, 74 62 Z" fill="#FFE66D" stroke="#6B4423" stroke-width="3.5"/>
+          <ellipse cx="50" cy="54" rx="31" ry="25" fill="#FFE66D" stroke="#6B4423" stroke-width="3.5"/>
+          <ellipse cx="50" cy="30" rx="16" ry="7" fill="#6B4423"/>
+          <rect x="48" y="21" width="4" height="5" rx="2" fill="#6B4423"/>
+          <circle cx="38" cy="52" r="2.8" fill="#6B4423"/>
+          <circle cx="62" cy="52" r="2.8" fill="#6B4423"/>
+          <path d="M45 58 Q50 62 55 58" fill="none" stroke="#6B4423" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+    };
+
+    // Função geradora de ilustrações estilizadas exclusivas para cada produto
+    function getProductArtwork(type, primaryColor, secondaryColor, charKey) {
+      const miniChar = characterSVGs[charKey] || '';
+      const artworks = {
+        hoodie: `
+          <svg viewBox="0 0 200 180" class="w-40 h-40 drop-shadow-sm">
+            <!-- Mangas -->
+            <path d="M48 45 L18 115 L42 125 L62 72 Z" fill="${primaryColor}" stroke="#3D2C35" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M152 45 L182 115 L158 125 L138 72 Z" fill="${primaryColor}" stroke="#3D2C35" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Corpo Moletom -->
+            <rect x="52" y="42" width="96" height="105" rx="20" fill="${primaryColor}" stroke="#3D2C35" stroke-width="4"/>
+            <!-- Capuz -->
+            <path d="M68 42 C68 18, 132 18, 132 42 Z" fill="${secondaryColor}" stroke="#3D2C35" stroke-width="4"/>
+            <!-- Bolso Canguru -->
+            <path d="M68 112 L132 112 L138 140 L62 140 Z" fill="${secondaryColor}" stroke="#3D2C35" stroke-width="3.5" stroke-linejoin="round"/>
+            <!-- Cordões -->
+            <line x1="88" y1="45" x2="88" y2="70" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>
+            <line x1="112" y1="45" x2="112" y2="70" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>
+            <!-- Estampa Central -->
+            <circle cx="100" cy="85" r="20" fill="#FFF" opacity="0.9"/>
+            <g transform="translate(82, 68) scale(0.36)">${miniChar}</g>
+          </svg>`,
+        headband: `
+          <svg viewBox="0 0 200 180" class="w-40 h-40 drop-shadow-sm">
+            <!-- Arco da Tiara -->
+            <path d="M45 140 C35 65, 165 65, 155 140" fill="none" stroke="${primaryColor}" stroke-width="14" stroke-linecap="round"/>
+            <path d="M45 140 C35 65, 165 65, 155 140" fill="none" stroke="#3D2C35" stroke-width="4" stroke-linecap="round"/>
+            <!-- Orelhinhas -->
+            <path d="M52 82 L42 40 L78 65 Z" fill="#FFF" stroke="#3D2C35" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M148 82 L158 40 L122 65 Z" fill="#FFF" stroke="#3D2C35" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Laço Grande Destaque -->
+            <g transform="translate(115, 42) rotate(18)">
+              <ellipse cx="14" cy="18" rx="16" ry="20" fill="${secondaryColor}" stroke="#3D2C35" stroke-width="4"/>
+              <ellipse cx="46" cy="18" rx="16" ry="20" fill="${secondaryColor}" stroke="#3D2C35" stroke-width="4"/>
+              <circle cx="30" cy="18" r="9" fill="${secondaryColor}" stroke="#3D2C35" stroke-width="4"/>
+            </g>
+          </svg>`,
+        backpack: `
+          <svg viewBox="0 0 200 180" class="w-40 h-40 drop-shadow-sm">
+            <!-- Orelhas Mochila -->
+            <ellipse cx="42" cy="85" rx="22" ry="12" transform="rotate(-25 42 85)" fill="${primaryColor}" stroke="#3D2C35" stroke-width="4"/>
+            <ellipse cx="158" cy="85" rx="22" ry="12" transform="rotate(25 158 85)" fill="${primaryColor}" stroke="#3D2C35" stroke-width="4"/>
+            <!-- Alça Topo -->
+            <path d="M82 35 C82 18, 118 18, 118 35" fill="none" stroke="#3D2C35" stroke-width="5"/>
+            <!-- Corpo Mochila -->
+            <rect x="52" y="34" width="96" height="118" rx="34" fill="${primaryColor}" stroke="#3D2C35" stroke-width="4"/>
+            <!-- Bolso Frontal -->
+            <rect x="66" y="96" width="68" height="44" rx="16" fill="${secondaryColor}" stroke="#3D2C35" stroke-width="3.5"/>
+            <!-- Rostinho -->
+            <g transform="translate(72, 42) scale(0.55)">${miniChar}</g>
+          </svg>`,
+        dress: `
+          <svg viewBox="0 0 200 180" class="w-40 h-40 drop-shadow-sm">
+            <!-- Mangas Bufantes -->
+            <circle cx="58" cy="52" r="16" fill="${secondaryColor}" stroke="#3D2C35" stroke-width="4"/>
+            <circle cx="142" cy="52" r="16" fill="${secondaryColor}" stroke="#3D2C35" stroke-width="4"/>
+            <!-- Blusa -->
+            <path d="M66 38 L134 38 L128 84 L72 84 Z" fill="${primaryColor}" stroke="#3D2C35" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Gola Peter Pan -->
+            <path d="M82 38 Q100 54 118 38" fill="#FFF" stroke="#3D2C35" stroke-width="3.5"/>
+            <!-- Saia Rodada -->
+            <path d="M72 84 L128 84 L156 150 L44 150 Z" fill="${secondaryColor}" stroke="#3D2C35" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Barra com Renda -->
+            <path d="M44 142 L156 142" stroke="#FFF" stroke-width="5" stroke-dasharray="8 6"/>
+            <!-- Laço Cintura -->
+            <circle cx="100" cy="84" r="7" fill="#FF2A5F" stroke="#3D2C35" stroke-width="3"/>
+          </svg>`,
+        socks: `
+          <svg viewBox="0 0 200 180" class="w-40 h-40 drop-shadow-sm">
+            <!-- Meia 1 -->
+            <g transform="translate(-15, -5)">
+              <path d="M72 32 L104 32 L104 112 C104 132, 65 142, 54 128 C44 115, 62 102, 72 98 Z" fill="${primaryColor}" stroke="#3D2C35" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="72" y="32" width="32" height="16" fill="${secondaryColor}" stroke="#3D2C35" stroke-width="3.5"/>
+            </g>
+            <!-- Meia 2 -->
+            <g transform="translate(28, 12)">
+              <path d="M72 32 L104 32 L104 112 C104 132, 65 142, 54 128 C44 115, 62 102, 72 98 Z" fill="#FFF" stroke="#3D2C35" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="72" y="32" width="32" height="16" fill="${primaryColor}" stroke="#3D2C35" stroke-width="3.5"/>
+              <g transform="translate(72, 56) scale(0.32)">${miniChar}</g>
+            </g>
+          </svg>`,
+        crossbody: `
+          <svg viewBox="0 0 200 180" class="w-40 h-40 drop-shadow-sm">
+            <!-- Alça Tiracolo -->
+            <path d="M58 82 C58 15, 142 15, 142 82" fill="none" stroke="${secondaryColor}" stroke-width="6"/>
+            <!-- Corpo Bolsa Redonda -->
+            <circle cx="100" cy="112" r="46" fill="${primaryColor}" stroke="#3D2C35" stroke-width="4"/>
+            <circle cx="100" cy="112" r="36" fill="#FFF" opacity="0.35"/>
+            <!-- Rostinho Personagem -->
+            <g transform="translate(65, 78) scale(0.7)">${miniChar}</g>
+          </svg>`,
+        cardigan: `
+          <svg viewBox="0 0 200 180" class="w-40 h-40 drop-shadow-sm">
+            <path d="M50 42 L20 118 L44 126 L64 70 Z" fill="${primaryColor}" stroke="#3D2C35" stroke-width="4"/>
+            <path d="M150 42 L180 118 L156 126 L136 70 Z" fill="${primaryColor}" stroke="#3D2C35" stroke-width="4"/>
+            <rect x="54" y="40" width="92" height="106" rx="14" fill="${primaryColor}" stroke="#3D2C35" stroke-width="4"/>
+            <!-- Decote V -->
+            <path d="M82 40 L100 82 L118 40 Z" fill="#FFF" stroke="#3D2C35" stroke-width="3.5"/>
+            <!-- Botões -->
+            <line x1="100" y1="82" x2="100" y2="146" stroke="#3D2C35" stroke-width="3.5"/>
+            <circle cx="100" cy="96" r="4" fill="${secondaryColor}"/>
+            <circle cx="100" cy="114" r="4" fill="${secondaryColor}"/>
+            <circle cx="100" cy="132" r="4" fill="${secondaryColor}"/>
+          </svg>`,
+        clips: `
+          <svg viewBox="0 0 200 180" class="w-40 h-40 drop-shadow-sm">
+            <!-- Cartela -->
+            <rect x="42" y="25" width="116" height="130" rx="18" fill="#FFF" stroke="#FFB7C5" stroke-width="4"/>
+            <circle cx="100" cy="38" r="5" fill="#FFB7C5"/>
+            <!-- Presilha 1 -->
+            <rect x="58" y="58" width="84" height="24" rx="12" fill="${primaryColor}" stroke="#3D2C35" stroke-width="3"/>
+            <g transform="translate(84, 52) scale(0.34)">${miniChar}</g>
+            <!-- Presilha 2 -->
+            <rect x="58" y="102" width="84" height="24" rx="12" fill="${secondaryColor}" stroke="#3D2C35" stroke-width="3"/>
+            <circle cx="80" cy="114" r="6" fill="#FFF"/>
+            <circle cx="100" cy="114" r="6" fill="#FFF"/>
+            <circle cx="120" cy="114" r="6" fill="#FFF"/>
+          </svg>`,
+        sneakers: `
+          <svg viewBox="0 0 200 180" class="w-40 h-40 drop-shadow-sm">
+            <!-- Sola Plataforma -->
+            <path d="M28 124 L172 124 C176 138, 168 144, 155 144 L36 144 C26 144, 24 134, 28 124 Z" fill="#FFF" stroke="#3D2C35" stroke-width="4"/>
+            <!-- Corpo Tênis -->
+            <path d="M34 124 L42 74 L78 74 L108 94 L156 102 C170 105, 174 116, 172 124 Z" fill="${primaryColor}" stroke="#3D2C35" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Biqueira -->
+            <path d="M142 100 C162 102, 172 112, 172 124 L142 124 Z" fill="#FFF" stroke="#3D2C35" stroke-width="3.5"/>
+            <!-- Cadarços -->
+            <line x1="88" y1="82" x2="102" y2="76" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>
+            <line x1="102" y1="90" x2="116" y2="84" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>
+            <line x1="116" y1="98" x2="130" y2="92" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>
+            <!-- Detalhe Laço -->
+            <circle cx="62" cy="102" r="9" fill="${secondaryColor}" stroke="#3D2C35" stroke-width="3"/>
+          </svg>`,
+        kigurumi: `
+          <svg viewBox="0 0 200 180" class="w-40 h-40 drop-shadow-sm">
+            <!-- Capuz com Orelhinhas -->
+            <circle cx="100" cy="44" r="24" fill="${primaryColor}" stroke="#3D2C35" stroke-width="4"/>
+            <g transform="translate(80, 24) scale(0.4)">${miniChar}</g>
+            <!-- Corpo Pijama -->
+            <path d="M62 66 L32 108 L48 118 L68 92 L68 158 L94 158 L100 128 L106 158 L132 158 L132 92 L152 118 L168 108 L138 66 Z" fill="${primaryColor}" stroke="#3D2C35" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Barriguinha -->
+            <ellipse cx="100" cy="104" rx="18" ry="22" fill="#FFF"/>
+          </svg>`
+      };
+      return artworks[type] || artworks.hoodie;
+    }
+
+    // ==========================================
+    // 2. BANCO DE DADOS DOS PRODUTOS (12 ITENS)
+    // ==========================================
+    const productsData = [
+      {
+        id: 1,
+        name: "Moletom Oversized Laço Cereja",
+        character: "hellokitty",
+        characterLabel: "Hello Kitty",
+        category: "roupas",
+        price: 169.90,
+        oldPrice: 219.90,
+        rating: 4.9,
+        reviews: 128,
+        sizes: ["P", "M", "G", "GG"],
+        badge: "Mais Vendido 🔥",
+        description: "Moletom flanelado super macio em rosa pastel com capuz forrado e estampa bordada da Hello Kitty. Modelagem oversized perfeita para dias fresquinhos com muito estilo kawaii.",
+        artwork: () => getProductArtwork('hoodie', '#FFB7C5', '#FF2A5F', 'hellokitty')
+      },
+      {
+        id: 2,
+        name: "Tiara Pelúcia Orelhinhas & Laço",
+        character: "hellokitty",
+        characterLabel: "Hello Kitty",
+        category: "acessorios",
+        price: 49.90,
+        oldPrice: null,
+        rating: 5.0,
+        reviews: 94,
+        sizes: ["Único"],
+        badge: "Fofura ✨",
+        description: "Tiara revestida em pelúcia hipoalergênica ultra macia com orelhinhas fofas e o icônico laço vermelho acetinado da Hello Kitty. Ideal para skincare, fotos e passeios!",
+        artwork: () => getProductArtwork('headband', '#FFB7C5', '#FF2A5F', 'hellokitty')
+      },
+      {
+        id: 3,
+        name: "Mochila Pelúcia Orelhas Voadoras",
+        character: "cinnamoroll",
+        characterLabel: "Cinnamoroll",
+        category: "bolsas",
+        price: 189.90,
+        oldPrice: 239.90,
+        rating: 4.9,
+        reviews: 82,
+        sizes: ["Único"],
+        badge: "Edição Limitada ☁️",
+        description: "Mochila estruturada em pelúcia branca nuvem com orelhinhas longas do Cinnamoroll, alças ajustáveis acolchoadas e bolso frontal com zíper em formato de estrela.",
+        artwork: () => getProductArtwork('backpack', '#E0F4FF', '#4EA8DE', 'cinnamoroll')
+      },
+      {
+        id: 4,
+        name: "Vestido Gótico Kawaii Babados",
+        character: "kuromi",
+        characterLabel: "Kuromi",
+        category: "roupas",
+        price: 198.00,
+        oldPrice: 249.00,
+        rating: 4.8,
+        reviews: 76,
+        sizes: ["P", "M", "G"],
+        badge: "Estrela 💜",
+        description: "Vestido estilo lolita pastel-goth inspirado na Kuromi! Possui gola Peter Pan branca, mangas bufantes lilás, saia rodada com renda delicada e laço central.",
+        artwork: () => getProductArtwork('dress', '#3D2C35', '#D8B4E2', 'kuromi')
+      },
+      {
+        id: 5,
+        name: "Kit 2 Pares Meias Cano Alto Docinho",
+        character: "mymelody",
+        characterLabel: "My Melody",
+        category: "acessorios",
+        price: 39.90,
+        oldPrice: null,
+        rating: 4.7,
+        reviews: 63,
+        sizes: ["34-39"],
+        badge: null,
+        description: "Kit com 2 pares de meias de algodão penteado super respiráveis com bordado da My Melody e acabamento com babadinho delicado no punho.",
+        artwork: () => getProductArtwork('socks', '#FFB7C5', '#FF69B4', 'mymelody')
+      },
+      {
+        id: 6,
+        name: "Bolsa Tiracolo Pudim Caramelo",
+        character: "pompompurin",
+        characterLabel: "Pompompurin",
+        category: "bolsas",
+        price: 129.90,
+        oldPrice: 159.90,
+        rating: 4.9,
+        reviews: 51,
+        sizes: ["Único"],
+        badge: "Novo 🍮",
+        description: "Bolsa transversal redonda em couro sintético macio amarelo creme com boina marrom em relevo do Pompompurin. Cabe celular, carteira e maquiagens essenciais!",
+        artwork: () => getProductArtwork('crossbody', '#FFE66D', '#6B4423', 'pompompurin')
+      },
+      {
+        id: 7,
+        name: "Cardigan Tricô Morango & Flores",
+        character: "mymelody",
+        characterLabel: "My Melody",
+        category: "roupas",
+        price: 179.90,
+        oldPrice: null,
+        rating: 4.9,
+        reviews: 88,
+        sizes: ["P", "M", "G"],
+        badge: "Queridinho 🌸",
+        description: "Cardigan de tricô macio que não pinica, com botões perolados em formato de coração e detalhes inspirados no capuz rosa da My Melody.",
+        artwork: () => getProductArtwork('cardigan', '#FF9EBB', '#FF2A5F', 'mymelody')
+      },
+      {
+        id: 8,
+        name: "Kit 4 Presilhas Tic-Tac Kawaii",
+        character: "kuromi",
+        characterLabel: "Kuromi",
+        category: "acessorios",
+        price: 34.90,
+        oldPrice: 45.00,
+        rating: 4.8,
+        reviews: 110,
+        sizes: ["Único"],
+        badge: null,
+        description: "Conjunto com 4 presilhas de cabelo em resina brilhante com apliques da Kuromi, caveirinha rosa e estrelas lilás. Não marca os fios!",
+        artwork: () => getProductArtwork('clips', '#D8B4E2', '#3D2C35', 'kuromi')
+      },
+      {
+        id: 9,
+        name: "Tênis Plataforma Nuvem Azul",
+        character: "cinnamoroll",
+        characterLabel: "Cinnamoroll",
+        category: "roupas",
+        price: 229.90,
+        oldPrice: 279.90,
+        rating: 5.0,
+        reviews: 67,
+        sizes: ["35", "36", "37", "38", "39"],
+        badge: "Conforto Max 👟",
+        description: "Tênis casual com solado plataforma leve de 4cm, palmilha anatômica ultra macia e pingente removível do Cinnamoroll nos cadarços.",
+        artwork: () => getProductArtwork('sneakers', '#BAE1FF', '#4EA8DE', 'cinnamoroll')
+      },
+      {
+        id: 10,
+        name: "Pijama Macacão Kigurumi Pelúcia",
+        character: "pompompurin",
+        characterLabel: "Pompompurin",
+        category: "roupas",
+        price: 189.00,
+        oldPrice: null,
+        rating: 4.9,
+        reviews: 95,
+        sizes: ["P", "M", "G"],
+        badge: "Aconchego 💛",
+        description: "Pijama macacão inteiro em fleece microfibra quentinho com capuz interativo com as orelhinhas e boina do Pompompurin. Perfeito para maratonar séries!",
+        artwork: () => getProductArtwork('kigurumi', '#FFE66D', '#6B4423', 'pompompurin')
+      },
+      {
+        id: 11,
+        name: "Mini Mochila Colegial Vintage",
+        character: "hellokitty",
+        characterLabel: "Hello Kitty",
+        category: "bolsas",
+        price: 159.90,
+        oldPrice: 199.90,
+        rating: 4.8,
+        reviews: 73,
+        sizes: ["Único"],
+        badge: null,
+        description: "Mini mochila retrô vermelha e rosa com acabamento envernizado, chaveiro exclusivo da Hello Kitty e divisórias internas organizadoras.",
+        artwork: () => getProductArtwork('backpack', '#FF85A2', '#FF2A5F', 'hellokitty')
+      },
+      {
+        id: 12,
+        name: "Tiara Orelhinhas Caídas Nuvem",
+        character: "cinnamoroll",
+        characterLabel: "Cinnamoroll",
+        category: "acessorios",
+        price: 54.90,
+        oldPrice: null,
+        rating: 4.9,
+        reviews: 59,
+        sizes: ["Único"],
+        badge: "Fofura ✨",
+        description: "Tiara de pelúcia branca com as orelhinhas longas do Cinnamoroll que balançam suavemente enquanto você anda e lacinho azul bebê.",
+        artwork: () => getProductArtwork('headband', '#BAE1FF', '#4EA8DE', 'cinnamoroll')
+      }
+    ];
+
+    // ==========================================
+    // 3. ESTADO DA APLICAÇÃO
+    // ==========================================
+    let state = {
+      selectedCategory: 'all',
+      selectedCharacter: 'all',
+      searchQuery: '',
+      sortBy: 'featured',
+      favorites: [1, 3], // Alguns favoritos iniciais para demonstração
+      cart: [
+        { productId: 2, size: 'Único', qty: 1 } // 1 item inicial na sacola para facilitar testes
+      ],
+      couponApplied: false,
+      couponCode: 'KITTY10',
+      discountPercent: 0.10
+    };
+
+    const FREE_SHIPPING_THRESHOLD = 199.00;
+    const STANDARD_SHIPPING = 19.90;
+
+    // Utilitário de formatação em Reais
+    const formatBRL = (value) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    // Cores temáticas dos badges de personagem
+    const characterBadgeStyles = {
+      hellokitty: 'bg-pink-100 text-kawaii-cherry border-pink-200',
+      mymelody: 'bg-rose-100 text-rose-600 border-rose-200',
+      kuromi: 'bg-purple-100 text-purple-700 border-purple-200',
+      cinnamoroll: 'bg-sky-100 text-sky-700 border-sky-200',
+      pompompurin: 'bg-amber-100 text-amber-800 border-amber-200'
+    };
+
+    // ==========================================
+    // 4. INICIALIZAÇÃO E RENDERIZAÇÃO
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Renderizar avatares nos botões de filtro
+      Object.keys(characterSVGs).forEach(key => {
+        const el = document.getElementById(`avatar-${key}`);
+        if (el) el.innerHTML = characterSVGs[key];
+      });
+
+      renderProducts();
+      updateBadges();
+      renderCart();
+    });
+
+    // ==========================================
+    // 5. FILTROS, BUSCA E ORDENAÇÃO
+    // ==========================================
+    function setCategory(cat) {
+      state.selectedCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn active-cat whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-bold transition-all bg-kawaii-cherry text-white shadow-sm';
+        } else {
+          btn.className = 'cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-bold transition-all bg-white text-slate-600 border border-pink-200 hover:bg-pink-50';
+        }
+      });
+      renderProducts();
+    }
+
+    function setCharacter(char) {
+      state.selectedCharacter = char;
+      document.querySelectorAll('.char-btn').forEach(btn => {
+        if (btn.dataset.char === char) {
+          btn.classList.remove('border-pink-100', 'border-purple-100', 'border-sky-100', 'border-amber-100', 'border-2');
+          btn.classList.add('border-3', 'border-kawaii-cherry', 'shadow-md', 'bg-pink-50/60');
+        } else {
+          btn.classList.remove('border-3', 'border-kawaii-cherry', 'shadow-md', 'bg-pink-50/60');
+          btn.classList.add('border-2', 'border-pink-100', 'shadow-sm', 'bg-white');
+        }
+      });
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (state.searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderProducts();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      handleSearch('');
+    }
+
+    function handleSort(val) {
+      state.sortBy = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      clearSearch();
+      setCategory('all');
+      setCharacter('all');
+      document.getElementById('sortSelect').value = 'featured';
+      state.sortBy = 'featured';
+      renderProducts();
+    }
+
+    function getFilteredProducts() {
+      let list = productsData.filter(p => {
+        const matchCat = state.selectedCategory === 'all' || p.category === state.selectedCategory;
+        const matchChar = state.selectedCharacter === 'all' || p.character === state.selectedCharacter;
+        const matchSearch = !state.searchQuery || 
+          p.name.toLowerCase().includes(state.searchQuery) ||
+          p.characterLabel.toLowerCase().includes(state.searchQuery) ||
+          p.description.toLowerCase().includes(state.searchQuery);
+        return matchCat && matchChar && matchSearch;
+      });
+
+      if (state.sortBy === 'price-asc') {
+        list.sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === 'price-desc') {
+        list.sort((a, b) => b.price - a.price);
+      } else if (state.sortBy === 'rating') {
+        list.sort((a, b) => b.rating - a.rating);
+      }
+      return list;
+    }
+
+    // ==========================================
+    // 6. RENDERIZAÇÃO DO GRID DE PRODUTOS
+    // ==========================================
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const countEl = document.getElementById('productCount');
+      const filtered = getFilteredProducts();
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(product => {
+        const isFav = state.favorites.includes(product.id);
+        const charStyle = characterBadgeStyles[product.character] || 'bg-pink-100 text-pink-600';
+        const hasMultipleSizes = product.sizes.length > 1;
+
+        return `
+          <article class="group bg-white rounded-3xl border-2 border-pink-100 hover:border-pink-300 shadow-kawaii hover:shadow-kawaii-hover transition-all duration-300 flex flex-col overflow-hidden relative">
+            
+            <!-- Topo do Card: Selo & Botão Favorito -->
+            <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between pointer-events-none">
+              ${product.badge ? `
+                <span class="bg-white/95 backdrop-blur-xs text-kawaii-cherry text-xs font-display font-bold px-3 py-1 rounded-full shadow-sm border border-pink-100">
+                  ${product.badge}
+                </span>
+              ` : '<span></span>'}
+
+              <button 
+                onclick="toggleFavorite(${product.id}, event)" 
+                class="pointer-events-auto w-9 h-9 rounded-full bg-white/95 hover:bg-pink-50 border border-pink-100 shadow-sm flex items-center justify-center transition-transform active:scale-125"
+                title="Favoritar"
+              >
+                <i class="${isFav ? 'fa-solid text-kawaii-cherry' : 'fa-regular text-pink-300 hover:text-kawaii-cherry'} fa-heart text-base"></i>
+              </button>
+            </div>
+
+            <!-- Área da Ilustração do Produto (Clicável para abrir modal) -->
+            <div onclick="openProductModal(${product.id})" class="cursor-pointer pt-12 pb-6 px-4 bg-gradient-to-b from-pink-50/80 to-white flex items-center justify-center relative overflow-hidden">
+              <div class="transform group-hover:scale-105 group-hover:-rotate-2 transition-transform duration-300">
+                ${product.artwork()}
+              </div>
+              <span class="absolute bottom-2 right-3 text-[11px] font-bold text-pink-400 opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 px-2.5 py-0.5 rounded-full border border-pink-100">
+                <i class="fa-solid fa-eye mr-1"></i>Ver detalhes
+              </span>
+            </div>
+
+            <!-- Conteúdo do Card -->
+            <div class="p-5 pt-2 flex-1 flex flex-col justify-between">
+              <div>
+                <!-- Tag Personagem + Estrelas -->
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${charStyle}">
+                    ${product.characterLabel}
+                  </span>
+                  <div class="flex items-center gap-1 text-xs font-bold text-amber-500">
+                    <i class="fa-solid fa-star"></i>
+                    <span class="text-slate-700">${product.rating.toFixed(1)}</span>
+                    <span class="text-slate-400">(${product.reviews})</span>
+                  </div>
+                </div>
+
+                <!-- Nome do Produto -->
+                <h3 onclick="openProductModal(${product.id})" class="cursor-pointer font-display font-bold text-lg text-slate-800 group-hover:text-kawaii-cherry transition-colors leading-snug mb-2">
+                  ${product.name}
+                </h3>
+
+                <!-- Seletor Rápido de Tamanho (se aplicável) -->
+                ${hasMultipleSizes ? `
+                  <div class="mb-3">
+                    <div class="flex items-center gap-1.5 flex-wrap" id="card-sizes-${product.id}">
+                      ${product.sizes.map((sz, idx) => `
+                        <button 
+                          type="button"
+                          onclick="selectCardSize(${product.id}, '${sz}', this)"
+                          data-size="${sz}"
+                          class="size-pill-${product.id} px-2.5 py-0.5 rounded-lg text-xs font-bold border transition-all ${idx === 0 ? 'bg-pink-500 text-white border-pink-500' : 'bg-pink-50/60 text-slate-600 border-pink-200 hover:border-pink-400'}"
+                        >
+                          ${sz}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : `
+                  <div class="mb-3">
+                    <span class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-500">
+                      Tamanho ${product.sizes[0]}
+                    </span>
+                  </div>
+                `}
+              </div>
+
+              <!-- Preço e Botão Adicionar -->
+              <div class="pt-3 border-t border-pink-100 flex items-center justify-between gap-2">
+                <div>
+                  ${product.oldPrice ? `<span class="text-xs text-slate-400 line-through block font-bold">${formatBRL(product.oldPrice)}</span>` : ''}
+                  <span class="font-display font-bold text-xl text-kawaii-cherry">${formatBRL(product.price)}</span>
+                </div>
+
+                <button 
+                  onclick="quickAddToCart(${product.id})" 
+                  class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-kawaii-cherry to-pink-500 hover:from-pink-600 hover:to-pink-500 text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow-md active:scale-95 transition-all flex items-center gap-1.5"
+                >
+                  <i class="fa-solid fa-bag-shopping"></i>
+                  <span>Adicionar</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Armazena o tamanho escolhido rapidamente no card
+    const cardSelectedSizes = {};
+    function selectCardSize(productId, size, btnEl) {
+      cardSelectedSizes[productId] = size;
+      document.querySelectorAll(`.size-pill-${productId}`).forEach(b => {
+        b.className = `size-pill-${productId} px-2.5 py-0.5 rounded-lg text-xs font-bold border transition-all bg-pink-50/60 text-slate-600 border-pink-200 hover:border-pink-400`;
+      });
+      btnEl.className = `size-pill-${productId} px-2.5 py-0.5 rounded-lg text-xs font-bold border transition-all bg-pink-500 text-white border-pink-500`;
+    }
+
+    function quickAddToCart(productId) {
+      const product = productsData.find(p => p.id === productId);
+      const chosenSize = cardSelectedSizes[productId] || product.sizes[0];
+      addToCart(productId, chosenSize, 1);
+    }
+
+    // ==========================================
+    // 7. MODAL DE DETALHES DO PRODUTO
+    // ==========================================
+    let modalSelectedSize = null;
+    let modalQty = 1;
+
+    function openProductModal(productId) {
+      const product = productsData.find(p => p.id === productId);
+      if (!product) return;
+
+      modalSelectedSize = cardSelectedSizes[productId] || product.sizes[0];
+      modalQty = 1;
+      const isFav = state.favorites.includes(product.id);
+      const charStyle = characterBadgeStyles[product.character] || 'bg-pink-100 text-pink-600';
+
+      const body = document.getElementById('productModalBody');
+      body.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <!-- Ilustração Grande -->
+          <div class="bg-gradient-to-br from-pink-100 via-pink-50 to-purple-50 rounded-3xl p-8 flex flex-col items-center justify-center border-2 border-pink-100 relative">
+            <div class="transform scale-110">
+              ${product.artwork()}
+            </div>
+            <span class="mt-4 text-xs font-extrabold px-3 py-1 rounded-full border ${charStyle}">
+              Coleção ${product.characterLabel}
+            </span>
+          </div>
+
+          <!-- Informações -->
+          <div class="space-y-4">
+            <div class="flex items-center gap-2">
+              <div class="flex text-amber-400 text-sm">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-500">${product.rating} (${product.reviews} avaliações)</span>
+            </div>
+
+            <h2 class="font-display font-bold text-2xl text-slate-800 leading-tight">${product.name}</h2>
+            
+            <div>
+              ${product.oldPrice ? `<span class="text-sm text-slate-400 line-through font-bold mr-2">${formatBRL(product.oldPrice)}</span>` : ''}
+              <span class="font-display font-bold text-3xl text-kawaii-cherry">${formatBRL(product.price)}</span>
+              <p class="text-xs text-green-600 font-bold mt-0.5">ou em até 3x de ${formatBRL(product.price / 3)} sem juros</p>
+            </div>
+
+            <p class="text-sm text-slate-600 font-semibold leading-relaxed">
+              ${product.description}
+            </p>
+
+            <!-- Seleção de Tamanho -->
+            <div>
+              <span class="block text-xs font-bold text-slate-500 uppercase mb-2">Selecione o Tamanho:</span>
+              <div class="flex flex-wrap gap-2">
+                ${product.sizes.map(sz => `
+                  <button 
+                    type="button"
+                    onclick="setModalSize('${sz}', this)"
+                    class="modal-size-btn px-4 py-2 rounded-xl text-sm font-bold border-2 transition-all ${sz === modalSelectedSize ? 'border-kawaii-cherry bg-pink-50 text-kawaii-cherry' : 'border-pink-100 text-slate-600 hover:border-pink-300'}"
+                  >
+                    ${sz}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Quantidade + Botão Adicionar -->
+            <div class="pt-2 flex items-center gap-3">
+              <div class="flex items-center bg-pink-50 border-2 border-pink-200 rounded-full px-2 py-1">
+                <button type="button" onclick="changeModalQty(-1)" class="w-8 h-8 rounded-full hover:bg-white text-kawaii-cherry font-bold">-</button>
+                <span id="modalQtyDisplay" class="w-8 text-center font-display font-bold text-slate-800">1</span>
+                <button type="button" onclick="changeModalQty(1)" class="w-8 h-8 rounded-full hover:bg-white text-kawaii-cherry font-bold">+</button>
+              </div>
+
+              <button 
+                type="button"
+                onclick="confirmModalAdd(${product.id})" 
+                class="flex-1 py-3.5 px-5 rounded-full bg-gradient-to-r from-kawaii-cherry to-pink-500 hover:from-pink-600 hover:to-pink-500 text-white font-display font-bold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>Adicionar à Sacola</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function setModalSize(size, btn) {
+      modalSelectedSize = size;
+      document.querySelectorAll('.modal-size-btn').forEach(b => {
+        b.className = 'modal-size-btn px-4 py-2 rounded-xl text-sm font-bold border-2 transition-all border-pink-100 text-slate-600 hover:border-pink-300';
+      });
+      btn.className = 'modal-size-btn px-4 py-2 rounded-xl text-sm font-bold border-2 transition-all border-kawaii-cherry bg-pink-50 text-kawaii-cherry';
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById('modalQtyDisplay').textContent = modalQty;
+    }
+
+    function confirmModalAdd(productId) {
+      addToCart(productId, modalSelectedSize, modalQty);
+      closeProductModal();
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==========================================
+    // 8. FAVORITOS
+    // ==========================================
+    function toggleFavorite(productId, event) {
+      if (event) event.stopPropagation();
+      const product = productsData.find(p => p.id === productId);
+      const idx = state.favorites.indexOf(productId);
+
+      if (idx > -1) {
+        state.favorites.splice(idx, 1);
+        showToast(`Removido dos favoritos 💔`, 'info');
+      } else {
+        state.favorites.push(productId);
+        showToast(`${product.name} salvo nos favoritos! 💖`, 'pink');
+      }
+
+      updateBadges();
+      renderProducts();
+      renderFavoritesModal();
+    }
+
+    function toggleFavoritesModal() {
+      const modal = document.getElementById('favoritesModal');
+      if (modal.classList.contains('hidden')) {
+        renderFavoritesModal();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function renderFavoritesModal() {
+      const listEl = document.getElementById('favoritesList');
+      if (state.favorites.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-10">
+            <div class="text-4xl mb-2">💗</div>
+            <p class="font-bold text-slate-600">Sua lista de favoritos está vazia!</p>
+            <p class="text-xs text-slate-400 mt-1">Clique no coração dos produtos que você mais amar.</p>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.favorites.map(id => {
+        const p = productsData.find(item => item.id === id);
+        if (!p) return '';
+        return `
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-pink-50/60 border border-pink-100">
+            <div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center p-1 shrink-0">
+              <div class="transform scale-[0.38]">${p.artwork()}</div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-display font-bold text-sm text-slate-800 truncate">${p.name}</h4>
+              <p class="text-xs font-bold text-kawaii-cherry">${formatBRL(p.price)}</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="addToCart(${p.id}, '${p.sizes[0]}', 1); toggleFavoritesModal();" class="px-3 py-1.5 rounded-xl bg-kawaii-cherry text-white text-xs font-bold hover:bg-pink-600">
+                + Sacola
+              </button>
+              <button onclick="toggleFavorite(${p.id})" class="w-8 h-8 rounded-xl bg-white text-slate-400 hover:text-red-500 flex items-center justify-center">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 9. CARRINHO DE COMPRAS & CUPOM
+    // ==========================================
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById('cartOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        renderCart();
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function addToCart(productId, size, qty = 1) {
+      const product = productsData.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = state.cart.find(item => item.productId === productId && item.size === size);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ productId, size, qty });
+      }
+
+      updateBadges();
+      renderCart();
+      showToast(`🎀 ${product.name} (${size}) foi para a sacola!`, 'pink');
+    }
+
+    function updateCartQty(index, delta) {
+      const item = state.cart[index];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      updateBadges();
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      updateBadges();
+      renderCart();
+    }
+
+    function applyCoupon() {
+      const input = document.getElementById('couponInput');
+      const feedback = document.getElementById('couponFeedback');
+      const code = input.value.trim().toUpperCase();
+
+      feedback.classList.remove('hidden');
+      if (code === 'KITTY10') {
+        state.couponApplied = true;
+        feedback.textContent = '✨ Cupom KITTY10 aplicado! Você ganhou 10% de desconto!';
+        feedback.className = 'text-xs font-bold mt-1 text-purple-600';
+        showToast('Cupom KITTY10 aplicado com sucesso! 🎉', 'purple');
+        renderCart();
+      } else {
+        feedback.textContent = '❌ Cupom inválido. Tente usar KITTY10';
+        feedback.className = 'text-xs font-bold mt-1 text-red-500';
+      }
+    }
+
+    function calculateTotals() {
+      const subtotal = state.cart.reduce((acc, item) => {
+        const p = productsData.find(prod => prod.id === item.productId);
+        return acc + (p ? p.price * item.qty : 0);
+      }, 0);
+
+      const discount = state.couponApplied ? subtotal * state.discountPercent : 0;
+      const afterDiscount = subtotal - discount;
+      const shipping = (subtotal === 0 || afterDiscount >= FREE_SHIPPING_THRESHOLD) ? 0 : STANDARD_SHIPPING;
+      const total = afterDiscount + shipping;
+
+      return { subtotal, discount, afterDiscount, shipping, total };
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+      const { subtotal, discount, afterDiscount, shipping, total } = calculateTotals();
+
+      // Barra de progresso Frete Grátis
+      const bar = document.getElementById('freeShippingBar');
+      const msg = document.getElementById('freeShippingMsg');
+      const progress = Math.min(100, (afterDiscount / FREE_SHIPPING_THRESHOLD) * 100);
+      bar.style.width = `${progress}%`;
+
+      if (afterDiscount >= FREE_SHIPPING_THRESHOLD) {
+        msg.innerHTML = '🎉 Parabéns! Você ganhou <strong>FRETE GRÁTIS!</strong>';
+      } else {
+        const missing = FREE_SHIPPING_THRESHOLD - afterDiscount;
+        msg.innerHTML = `Faltam <strong>${formatBRL(missing)}</strong> para Frete Grátis!`;
+      }
+
+      if (state.cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="text-6xl mb-4 animate-bounce">🛍️</div>
+            <h4 class="font-display font-bold text-xl text-slate-700">Sua sacola está vazia</h4>
+            <p class="text-sm text-slate-500 font-semibold mt-1 mb-6 max-w-xs">
+              Explore nossas roupas e acessórios da Hello Kitty & Amigos para encher sua sacola de fofura!
+            </p>
+            <button onclick="toggleCartDrawer(false)" class="px-6 py-2.5 rounded-full bg-kawaii-cherry text-white font-bold text-sm hover:bg-pink-600 transition-colors">
+              Ver Produtos 🎀
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = state.cart.map((item, idx) => {
+        const p = productsData.find(prod => prod.id === item.productId);
+        if (!p) return '';
+        return `
+          <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-pink-50/50 border border-pink-100">
+            <div class="w-16 h-16 rounded-xl bg-white border border-pink-100 flex items-center justify-center shrink-0 overflow-hidden">
+              <div class="transform scale-[0.38]">${p.artwork()}</div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-display font-bold text-sm text-slate-800 truncate">${p.name}</h4>
+              <span class="inline-block text-[11px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded-md border border-pink-100 my-1">
+                Tam: ${item.size}
+              </span>
+              <p class="font-display font-bold text-sm text-kawaii-cherry">${formatBRL(p.price * item.qty)}</p>
+            </div>
+            <div class="flex flex-col items-end gap-2">
+              <button onclick="removeCartItem(${idx})" class="text-slate-400 hover:text-red-500 text-xs" title="Remover">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+              <div class="flex items-center bg-white border border-pink-200 rounded-full px-1.5 py-0.5">
+                <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 text-kawaii-cherry font-bold text-xs">-</button>
+                <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 text-kawaii-cherry font-bold text-xs">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartSubtotal').textContent = formatBRL(subtotal);
+      
+      const discountRow = document.getElementById('discountRow');
+      if (state.couponApplied) {
+        discountRow.classList.remove('hidden');
+        discountRow.classList.add('flex');
+        document.getElementById('cartDiscount').textContent = `- ${formatBRL(discount)}`;
+      } else {
+        discountRow.classList.add('hidden');
+        discountRow.classList.remove('flex');
+      }
+
+      const shipEl = document.getElementById('cartShipping');
+      if (shipping === 0) {
+        shipEl.textContent = 'Grátis ✨';
+        shipEl.className = 'text-green-600 font-extrabold';
+      } else {
+        shipEl.textContent = formatBRL(shipping);
+        shipEl.className = 'text-slate-700';
+      }
+
+      document.getElementById('cartTotal').textContent = formatBRL(total);
+    }
+
+    function updateBadges() {
+      document.getElementById('favBadge').textContent = state.favorites.length;
+      const totalItems = state.cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('cartBadge').textContent = totalItems;
+    }
+
+    // ==========================================
+    // 10. FLUXO DE CHECKOUT SIMULADO
+    // ==========================================
+    function openCheckoutModal() {
+      if (state.cart.length === 0) return;
+      toggleCartDrawer(false);
+
+      const { total } = calculateTotals();
+      document.getElementById('checkoutTotalDisplay').textContent = formatBRL(total);
+      document.getElementById('checkoutFormStep').classList.remove('hidden');
+      document.getElementById('checkoutSuccessStep').classList.add('hidden');
+
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function processOrder(event) {
+      event.preventDefault();
+      const custName = document.getElementById('custName').value.trim();
+      const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const { total } = calculateTotals();
+      const orderNumber = Math.floor(100000 + Math.random() * 900000);
+      const totalItems = state.cart.reduce((acc, i) => acc + i.qty, 0);
+
+      document.getElementById('orderSuccessText').innerHTML = `
+        Obrigada, <strong>${custName}</strong>! Estamos preparando sua caixinha com muito carinho e cheirinho de morango.
+      `;
+
+      document.getElementById('orderSummaryBox').innerHTML = `
+        <p><span class="text-pink-500">Número do Pedido:</span> #HK-${orderNumber}</p>
+        <p><span class="text-pink-500">Itens:</span> ${totalItems} produto(s) Sanrio</p>
+        <p><span class="text-pink-500">Pagamento:</span> ${payment}</p>
+        <p><span class="text-pink-500">Total Pago:</span> ${formatBRL(total)}</p>
+      `;
+
+      document.getElementById('checkoutFormStep').classList.add('hidden');
+      document.getElementById('checkoutSuccessStep').classList.remove('hidden');
+
+      // Limpar carrinho
+      state.cart = [];
+      state.couponApplied = false;
+      document.getElementById('couponInput').value = '';
+      document.getElementById('couponFeedback').classList.add('hidden');
+      updateBadges();
+      renderCart();
+
+      // Disparar confetes kawaii!
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 90,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#FF2A5F', '#FFB7C5', '#D8B4E2', '#BAE1FF', '#FFE66D']
+        });
+      }
+    }
+
+    function finishAndResetCheckout() {
+      closeCheckoutModal();
+    }
+
+    // ==========================================
+    // 11. NOTIFICAÇÕES TOAST KAWAII
+    // ==========================================
+    function showToast(message, theme = 'pink') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      
+      const bgClass = theme === 'purple' 
+        ? 'bg-purple-600 text-white border-purple-300' 
+        : theme === 'info'
+        ? 'bg-slate-800 text-white border-slate-600'
+        : 'bg-kawaii-cherry text-white border-pink-200';
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border-2 font-bold text-xs sm:text-sm flex items-center gap-2 animate-pop ${bgClass}`;
+      toast.innerHTML = `<span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
